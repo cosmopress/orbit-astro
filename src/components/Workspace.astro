@@ -1,0 +1,98 @@
+---
+import tasks from '../data/tasks.json';
+interface Props { id: string; title: string; description: string }
+const { id, title, description } = Astro.props;
+const done = tasks.filter(task => task.status === 'Done').length;
+const groups = [...new Set(['To do', 'In progress', 'Done', ...tasks.map(task => task.status)])];
+const owners = [...new Set(tasks.map(task => task.owner))];
+---
+<section {id} class="workspace" aria-label={title}>
+  <div class="toolbar">
+    <div class="project"><span class="cube" aria-hidden="true">◈</span><h2>{title}</h2></div>
+    <div class="views" hidden>
+      <button data-view="board" aria-pressed="true">Board</button>
+      <button data-view="list" aria-pressed="false">List</button>
+    </div>
+    <div class="owners" hidden>
+      <select aria-label="Filter by teammate">
+        <option value="">Everyone</option>
+        {owners.map(owner => <option>{owner}</option>)}
+      </select>
+    </div>
+  </div>
+  {description && <p>{description}</p>}
+  <div class="completion">
+    <span>Project progress</span>
+    <progress value={done} max={tasks.length || 1} aria-label="Project progress"></progress>
+    <output aria-live="polite">{done} / {tasks.length} done</output>
+    <button class="reset" hidden>Reset</button>
+  </div>
+  <div class="board">
+    {groups.map((group, index) => (
+      <section class="lane" data-status={group}>
+        <h3><i class:list={['dot', 'c' + index]}></i>{group}
+          <small>{tasks.filter(task => task.status === group).length}</small>
+        </h3>
+        <div class="stack">
+          {tasks.map((task, i) => task.status === group && (
+            <div class="ticket" data-owner={task.owner} data-original={group}>
+              <span class="code">ORB–{148 + i}</span>
+              <label><input type="checkbox" checked={group === 'Done'} disabled />{task.title}</label>
+              <div class="details">
+                <span class:list={['chip', 'c' + (i % 4)]}>{task.team}</span>
+                <span class="owner">{task.owner}<b class:list={['avatar','c' + (owners.indexOf(task.owner) % 4)]}>{task.owner.slice(0,1)}</b></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</section>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('.workspace')) {
+    const lanes = Array.from(panel.querySelectorAll<HTMLElement>('.lane'));
+    const cards = Array.from(panel.querySelectorAll<HTMLElement>('.ticket'));
+    const owner = panel.querySelector('select')!;
+    const views = panel.querySelectorAll<HTMLButtonElement>('[data-view]');
+    const reset = panel.querySelector<HTMLButtonElement>('.reset')!;
+    const box = (card: HTMLElement) => card.querySelector('input')!;
+    const move = (card: HTMLElement, name: string) => {
+      lanes.find(lane => lane.dataset.status === name)?.querySelector('.stack')?.append(card);
+    };
+    function refresh() {
+      const completed = cards.filter(card => box(card).checked).length;
+      panel.querySelector('progress')!.value = completed;
+      panel.querySelector('output')!.textContent = completed + ' / ' + cards.length + ' done';
+      cards.forEach(card => card.hidden = !!owner.value && card.dataset.owner !== owner.value);
+      lanes.forEach(lane => lane.querySelector('small')!.textContent = String(lane.querySelectorAll('.ticket:not([hidden])').length));
+    }
+    function switchView(view: string) {
+      panel.classList.toggle('list-mode', view === 'list');
+      views.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === view)));
+    }
+    panel.querySelectorAll<HTMLElement>('.views, .owners, .reset').forEach(el => el.hidden = false);
+    views.forEach(btn => btn.onclick = () => switchView(btn.dataset.view!));
+    owner.onchange = refresh;
+    cards.forEach(card => {
+      const check = box(card);
+      check.disabled = false;
+      check.onchange = () => {
+        const initial = card.dataset.original!;
+        move(card, check.checked ? 'Done' : initial === 'Done' ? 'To do' : initial);
+        refresh();
+        check.focus({ preventScroll: true });
+      };
+    });
+    reset.onclick = () => {
+      owner.value = '';
+      switchView('board');
+      cards.forEach(card => {
+        box(card).checked = card.dataset.original === 'Done';
+        move(card, card.dataset.original!);
+      });
+      refresh();
+    };
+    refresh();
+  }
+</script>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { dateLabel, postLabel, published, postPath } from '../../lib/posts';
+const posts = await published('changelog');
+---
+<BaseLayout title="Changelog" description="New releases, improvements and fixes.">
+  <header class="intro" id="changelog">
+    <p class="kicker">Changelog</p><h1>What’s new.</h1>
+    <p>Every release, from the big changes to the little fixes.</p>
+  </header>
+  <div class="releases">
+    {posts.map(post => <a href={postPath(post)} class="panel">
+      <span class="kicker">{postLabel(post)} · {dateLabel(post)}</span>
+      <h2>{post.data.title} ↗</h2>
+      {post.data.description && <p>{post.data.description}</p>}
+    </a>)}
+    {!posts.length && <p>Release notes coming soon.</p>}
+  </div>
+</BaseLayout>

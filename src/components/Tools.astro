@@ -1,0 +1,31 @@
+---
+import integrations from '../data/integrations.json';
+interface Props { selected?: boolean }
+const { selected = false } = Astro.props;
+const categories = [...new Set(integrations.map(tool => tool.category))];
+---
+<div class="directory">
+  {!selected && <div class="filters" role="group" aria-label="Filter integrations" hidden>
+    <button data-category="" aria-pressed="true">All</button>
+    {categories.map(name => <button data-category={name} aria-pressed="false">{name}</button>)}
+  </div>}
+  <ul role="list" class="tiles">
+    {integrations.filter(tool => !selected || tool.featured).map((tool,i) => (
+      <li class="panel" data-tool={tool.category}>
+        <div class="tool-name"><span class:list={['avatar','c'+ i%4]} aria-hidden="true">{tool.name.slice(0,1)}</span><h3>{tool.name}</h3></div>
+        <p>{tool.description}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+<script>
+  for (const bar of document.querySelectorAll<HTMLElement>('.filters')) {
+    const buttons = bar.querySelectorAll('button');
+    const cards = bar.parentElement!.querySelectorAll<HTMLElement>('[data-tool]');
+    bar.hidden = false;
+    buttons.forEach(btn => btn.onclick = () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(btn === b)));
+      cards.forEach(card => card.hidden = !!btn.dataset.category && card.dataset.tool !== btn.dataset.category);
+    });
+  }
+</script>

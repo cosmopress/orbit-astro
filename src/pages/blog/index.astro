@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { dateLabel, postLabel, published, postPath } from '../../lib/posts';
+const posts = await published('blog');
+const featured = posts.find(post => post.collection === 'blog' && post.data.featured);
+---
+<BaseLayout title="Blog" description="Practical guides for small teams building products together.">
+  <header class="intro" id="blog">
+    <p class="kicker">Blog</p><h1>From the team.</h1>
+    <p>Field notes on planning, shipping and working together.</p>
+  </header>
+  <div class="tiles posts">
+    {posts.map(post => (
+      <a class:list={['panel', { featured: post === featured }]} href={postPath(post)}>
+        {post.data.heroImage && <Image src={post.data.heroImage} alt={post.data.heroImageAlt ?? ''} width={750} sizes="(max-width: 48rem) 92vw, 45vw" priority={post === featured} />}
+        <div>
+          <span class="kicker">{postLabel(post)} · {dateLabel(post)}</span>
+          <h2>{post.data.title}</h2>
+          {post.data.description && <p>{post.data.description}</p>}
+        </div>
+      </a>
+    ))}
+  </div>
+  {!posts.length && <p>New articles coming soon.</p>}
+</BaseLayout>

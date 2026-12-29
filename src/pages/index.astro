@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Showcase from '../components/Showcase.astro';
+import Features from '../components/Features.astro';
+import Tools from '../components/Tools.astro';
+import Questions from '../components/Questions.astro';
+import testimonials from '../data/testimonials.json';
+import { sitePath } from '../lib/paths';
+import { siteConfig } from '../site.config';
+
+const { home } = siteConfig;
+---
+<BaseLayout>
+  <section class="hero" id="intro">
+    <div class="sky" hidden={!siteConfig.showcase.showBackground} aria-hidden="true">
+      <div class="orbit"><i></i></div><div class="orbit outer"><i></i></div><div class="horizon"></div>
+    </div>
+    <a class="release" href={sitePath('/changelog/')}>New in 2.1 · Custom views →</a>
+    <h1>Projects in sync. <em>Teams in flow.</em></h1>
+    <p>Plan your next launch, see who’s working on what and keep the whole team moving in one shared workspace.</p>
+    <div class="actions">
+      <a class="btn" href={sitePath('/pricing/')}>Start for free →</a>
+      <a class="btn secondary" href={sitePath('/features/')}>Explore features</a>
+    </div>
+  </section>
+  <Showcase id="workspace" enabled={home.showPreview} />
+  <section class="chapter" id="features">
+    <p class="kicker">The toolkit</p>
+    <h2>From first draft to launch.</h2>
+    <Features selected />
+    <a class="line-link" href={sitePath('/features/')}>See all features →</a>
+  </section>
+  <section class="chapter" id="integrations" hidden={!home.showIntegrations}>
+    <p class="kicker">Integrations</p>
+    <h2>Bring the tools you use.</h2>
+    <Tools selected />
+    <a class="line-link" href={sitePath('/integrations/')}>Browse integrations →</a>
+  </section>
+  <section class="chapter" id="teams" hidden={!home.showTestimonials}>
+    <p class="kicker">Team stories</p>
+    <h2>In their own words.</h2>
+    <div class="tiles quotes">
+      {testimonials.map(item => <figure class="panel">
+        <blockquote>“{item.quote}”</blockquote>
+        <figcaption><strong>{item.name}</strong>{item.role}</figcaption>
+      </figure>)}
+    </div>
+  </section>
+  <section class="chapter" id="questions" hidden={home.questions < 1}>
+    <h2>Common questions</h2>
+    <Questions limit={home.questions} />
+    <a class="line-link" href={sitePath('/faq/')}>All questions →</a>
+  </section>
+  <section class="callout" id="start">
+    <h2>What’s next for your team?</h2>
+    <a class="btn" href={sitePath('/pricing/')}>Compare plans →</a>
+  </section>
+</BaseLayout>

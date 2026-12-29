@@ -1,0 +1,5 @@
+[
+  { "label": "Active teams", "value": 82, "goal": 100, "change": "+12 this month" },
+  { "label": "Projects shipped", "value": 36, "goal": 60, "change": "+8 this month" },
+  { "label": "Tasks completed", "value": 945, "goal": 1000, "change": "+74 this month" }
+]

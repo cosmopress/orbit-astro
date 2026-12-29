@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+---
+<BaseLayout title="Contact" description="Talk to the team about plans, partnerships or product questions.">
+  <header class="intro" id="contact">
+    <p class="kicker">Contact</p><h1>Talk to the team.</h1>
+    <p>Tell us about your project, how many people are involved and where you could use a hand.</p>
+    <a class="btn" href={'mailto:' + siteConfig.email}>{siteConfig.email} ↗</a>
+  </header>
+  <section id="support" class="callout">
+    <h2>Looking for a quick answer?</h2>
+    <a class="line-link" href={sitePath('/faq/')}>Browse the FAQ →</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,6 @@
+[
+  { "text": "const tasks = await project.tasks();" },
+  { "text": "const shipped = tasks.filter(task => task.done);" },
+  { "text": "" },
+  { "text": "console.log(shipped.length, 'tasks completed');" }
+]

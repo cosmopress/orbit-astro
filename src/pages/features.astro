@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Features from '../components/Features.astro';
+import Showcase from '../components/Showcase.astro';
+import { sitePath } from '../lib/paths';
+---
+<BaseLayout title="Features" description="Explore the tools that keep a project moving from first draft to launch.">
+  <header class="intro" id="features">
+    <p class="kicker">Features</p>
+    <h1>One project. Every angle.</h1>
+    <p>See what’s moving, who’s involved and what needs attention next.</p>
+  </header>
+  <Showcase id="workspace" />
+  <section class="chapter" id="toolkit">
+    <h2>Inside the workspace</h2>
+    <Features />
+    <a class="line-link" href={sitePath('/integrations/')}>Connect your tools →</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Sketch the new dashboard",
+    "team": "Design",
+    "owner": "Maya",
+    "status": "Done"
+  },
+  {
+    "title": "Polish onboarding",
+    "team": "Product",
+    "owner": "Alex",
+    "status": "In progress"
+  },
+  {
+    "title": "Review the launch brief",
+    "team": "Marketing",
+    "owner": "Jo",
+    "status": "To do"
+  },
+  {
+    "title": "Test keyboard shortcuts",
+    "team": "Engineering",
+    "owner": "Noor",
+    "status": "To do"
+  },
+  {
+    "title": "Build the activity feed",
+    "team": "Engineering",
+    "owner": "Noor",
+    "status": "In progress"
+  },
+  {
+    "title": "Write release notes",
+    "team": "Marketing",
+    "owner": "Jo",
+    "status": "Done"
+  },
+  {
+    "title": "Choose launch artwork",
+    "team": "Design",
+    "owner": "Maya",
+    "status": "To do"
+  },
+  {
+    "title": "Invite beta testers",
+    "team": "Product",
+    "owner": "Alex",
+    "status": "Done"
+  }
+]

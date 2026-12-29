@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Slack",
+    "category": "Communication",
+    "description": "Send a channel update when a milestone is reached.",
+    "featured": true
+  },
+  {
+    "name": "GitHub",
+    "category": "Development",
+    "description": "Connect pull requests to the tasks they close.",
+    "featured": true
+  },
+  {
+    "name": "Figma",
+    "category": "Design",
+    "description": "Keep the latest design file alongside its review notes.",
+    "featured": true
+  },
+  {
+    "name": "Google Drive",
+    "category": "Files",
+    "description": "Attach a shared document to a project brief.",
+    "featured": true
+  },
+  {
+    "name": "Zoom",
+    "category": "Communication",
+    "description": "Add a meeting link to the next project review.",
+    "featured": false
+  },
+  {
+    "name": "GitLab",
+    "category": "Development",
+    "description": "Follow merge requests from the project board.",
+    "featured": false
+  },
+  {
+    "name": "Dropbox",
+    "category": "Files",
+    "description": "Keep a shared folder close to the work it supports.",
+    "featured": false
+  },
+  {
+    "name": "FigJam",
+    "category": "Design",
+    "description": "Turn workshop ideas into a project checklist.",
+    "featured": false
+  }
+]

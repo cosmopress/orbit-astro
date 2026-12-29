@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Tools from '../components/Tools.astro';
+import { sitePath } from '../lib/paths';
+---
+<BaseLayout title="Integrations" description="Browse the tools that fit into your team’s workspace.">
+  <header class="intro" id="integrations">
+    <p class="kicker">Integrations</p><h1>Keep your favourite tools.</h1>
+    <p>Bring files, conversations and code into the projects they belong to.</p>
+  </header>
+  <Tools />
+  <section class="callout" id="requests">
+    <h2>Missing a tool?</h2>
+    <a class="btn" href={sitePath('/contact/')}>Suggest an integration →</a>
+  </section>
+</BaseLayout>

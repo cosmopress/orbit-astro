@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import plans from '../data/plans.json';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+
+const { pricing } = siteConfig;
+const rows = ['projects','members','storage','history','support'] as const;
+---
+<BaseLayout title="Pricing" description="Compare monthly and annual plans for your team.">
+  <header class="intro" id="pricing">
+    <p class="kicker">Pricing</p>
+    <h1>Room to grow.</h1>
+    <p>Choose a plan for your team. Prices are per person for the full billing period.</p>
+  </header>
+  <section class="plans" aria-label="Plans">
+    <fieldset class="billing">
+      <legend class="sr-only">Billing period</legend>
+      <label><input type="radio" name="billing" value="monthly" checked={!pricing.annualByDefault} />Monthly</label>
+      <label><input type="radio" name="billing" value="annual" checked={pricing.annualByDefault} />Yearly</label>
+    </fieldset>
+    <div class="tiles">
+      {plans.map(plan => (
+        <div class:list={['panel', 'plan', { recommended: plan.highlight }]}>
+          <h2>{plan.name}</h2>
+          <p>{plan.description}</p>
+          <div class="price">
+            <span class="monthly">{pricing.currency}{plan.monthly} <small>/ month</small></span>
+            <span class="annual">{pricing.currency}{plan.annual} <small>/ year</small></span>
+          </div>
+          <a class:list={['btn', { secondary: !plan.highlight }]} href={sitePath(plan.href)}>{plan.button} →</a>
+          <dl>{rows.map(key => <div><dt>{key}</dt><dd>{plan[key]}</dd></div>)}</dl>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="chapter" id="comparison" hidden={!pricing.showComparison}>
+    <h2>Compare plans</h2>
+    <div class="comparison" role="region" aria-label="Plan comparison" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Included</th>{plans.map(plan => <th scope="col">{plan.name}</th>)}</tr></thead>
+        <tbody>{rows.map(key => <tr><th scope="row">{key}</th>{plans.map(plan => <td>{plan[key]}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <a class="line-link" href={sitePath('/faq/')}>Billing questions →</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Free",
+    "description": "Organize a personal project or try Orbit with a small crew.",
+    "monthly": 0,
+    "annual": 0,
+    "projects": "3 active",
+    "members": "Up to 5",
+    "storage": "1 GB",
+    "history": "7 days",
+    "support": "Community",
+    "highlight": false,
+    "button": "Start for free",
+    "href": "/contact/"
+  },
+  {
+    "name": "Team",
+    "description": "Bring a growing team together across multiple projects.",
+    "monthly": 12,
+    "annual": 120,
+    "projects": "Unlimited",
+    "members": "Unlimited",
+    "storage": "50 GB",
+    "history": "1 year",
+    "support": "Email",
+    "highlight": true,
+    "button": "Choose Team",
+    "href": "/contact/"
+  },
+  {
+    "name": "Business",
+    "description": "Coordinate several teams with longer history and priority help.",
+    "monthly": 24,
+    "annual": 240,
+    "projects": "Unlimited",
+    "members": "Unlimited",
+    "storage": "500 GB",
+    "history": "Unlimited",
+    "support": "Priority",
+    "highlight": false,
+    "button": "Talk to us",
+    "href": "/contact/"
+  }
+]

@@ -1,0 +1,10 @@
+---
+import questions from '../data/faqs.json';
+interface Props { limit?: number }
+const { limit = questions.length } = Astro.props;
+---
+<div class="questions">
+  {questions.slice(0, Math.max(0,limit)).map(item => (
+    <details><summary>{item.question}</summary><p>{item.answer}</p></details>
+  ))}
+</div>

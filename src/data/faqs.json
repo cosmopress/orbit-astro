@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Can I try Orbit before choosing a plan?",
+    "answer": "Yes. Open the interactive workspace on the homepage to try the board and list views. Changes to the example project last until you refresh the page."
+  },
+  {
+    "question": "Can we use more than one project view?",
+    "answer": "Yes. A board groups tasks by status and a list puts them in a single column. Both views use the same tasks."
+  },
+  {
+    "question": "How does annual billing work?",
+    "answer": "The yearly option shows the full amount for one person for a year. Compare it with twelve monthly payments before choosing a plan."
+  },
+  {
+    "question": "Can I bring my existing tools?",
+    "answer": "The integrations directory groups tools by what they do. Use the filters to find an option for design, development, files or communication."
+  },
+  {
+    "question": "Where can I follow product updates?",
+    "answer": "The changelog records each release. Our RSS feed includes both release notes and articles."
+  },
+  {
+    "question": "How do I reach the team?",
+    "answer": "Use the contact page to email us. Include your project name and what you’re trying to do so we can point you in the right direction."
+  }
+]

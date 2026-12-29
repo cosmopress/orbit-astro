@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/paths';
+---
+<BaseLayout title="Page not found" noIndex>
+  <section class="intro" id="missing">
+    <p class="kicker">404</p>
+    <h1>Page not found.</h1>
+    <a class="btn" href={sitePath('/')}>Back to home →</a>
+  </section>
+</BaseLayout>

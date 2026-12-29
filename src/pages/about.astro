@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import rings from '../assets/rings.webp';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Principles from '../components/Principles.astro';
+import { sitePath } from '../lib/paths';
+
+const values = [
+  { heading: 'Write it down', text: 'Decisions belong beside the task. Someone in another time zone should be able to follow the thread.' },
+  { heading: 'Keep one owner', text: 'Every task has one person who knows what happens next. Everyone else knows where to ask.' },
+  { heading: 'Leave room for focus', text: 'A useful update can wait until someone is ready to read it. We start with quiet defaults.' },
+];
+const sizes = '(max-width: 48rem) 92vw, 45vw';
+---
+<BaseLayout title="About" description="Why we started building a quieter workspace for small teams." image={rings.src}>
+  <section id="story" class="split">
+    <div>
+      <p class="kicker">About us</p>
+      <h1>Built between time zones.</h1>
+      <p>Our first team had three hours of overlap each day. We spent most of them figuring out what had happened while we were asleep.</p>
+      <p>We started with a shared list of tasks, each with a name and a next step. That little list grew into the workspace we use today.</p>
+      <a class="line-link" href={sitePath('/blog/')}>Read the team blog →</a>
+    </div>
+    <Image src={rings} alt="A twisting ribbon of violet and blue orbital rings." width={660} sizes={sizes} priority />
+  </section>
+  <Principles id="principles" title="How we work" items={values} />
+</BaseLayout>

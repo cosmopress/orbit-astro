@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Questions from '../components/Questions.astro';
+import { sitePath } from '../lib/paths';
+---
+<BaseLayout title="FAQ" description="Answers about collaboration, plans and integrations.">
+  <header class="intro" id="faq">
+    <p class="kicker">Help desk</p><h1>Frequently asked questions</h1>
+  </header>
+  <Questions />
+  <a class="line-link" href={sitePath('/contact/')}>Ask another question →</a>
+</BaseLayout>

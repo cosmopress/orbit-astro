@@ -1,0 +1,50 @@
+---
+import features from '../data/features.json';
+import { mediaPath } from '../lib/paths';
+
+const icons: Record<string, string> = {
+  layers: 'M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12 M2 17 12 22 22 17',
+  chart: 'M4 3V20H21 M8 15V11 M13 15V6 M18 15V9',
+  chat: 'M3 4H21V17H10L4 21V17H3Z M8 9H16 M8 12H13',
+  check: 'M3 12 9 18 21 5',
+  bolt: 'M14 2 4 14H11L10 22 20 10H13Z',
+  code: 'M7 6 1 12 7 18 M17 6 23 12 17 18 M14 3 10 21',
+};
+interface Props { selected?: boolean }
+const { selected = false } = Astro.props;
+---
+<ul class="bento" role="list">
+  {features.filter(f => !selected || f.featured).map(feature => (
+    <li class="panel">
+      {feature.visual === 'image' && mediaPath(feature.image) ? (
+        <img class="feature-image" src={mediaPath(feature.image)} alt={feature.imageAlt} loading="lazy" />
+      ) : feature.visual === 'icon' ? (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d={Object.hasOwn(icons, feature.icon) ? icons[feature.icon] : icons.layers} />
+        </svg>
+      ) : ['board','progress','comments','checklist'].includes(feature.visual) && (
+        <div class="visual" aria-hidden="true">
+          {feature.visual === 'progress' ? (
+            <svg viewBox="0 0 320 115" width="320" fill="none" stroke="currentColor">
+              {[20,55,90].map(y => <path opacity=".18" stroke-dasharray="3 5" d={'M8 '+y+'h304'}/>)}
+              <path stroke-width="3" d="M8 100Q55 95 75 74T125 67T175 43T235 35T301 10"/>
+              <circle cx="301" cy="10" r="7" fill="currentColor"/>
+            </svg>
+          ) : feature.visual === 'board' ? (
+            <div class="miniboard">{[2,3,1].map(n => <div>{Array.from({length:n}, () => <i />)}</div>)}</div>
+          ) : feature.visual === 'comments' ? (
+            <div class="bubbles">{feature.sample.split('|').map(line => <span>{line}</span>)}</div>
+          ) : (
+            <div class="sample-list">{feature.sample.split('|').map((line, i, lines) => <span>{i === lines.length - 1 ? '○' : '✓'}　{line}</span>)}</div>
+          )}
+        </div>
+      )}
+      <h3>{feature.title}</h3><p>{feature.description}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  li { overflow-wrap: anywhere; }
+  .feature-image { width: 100%; height: 12rem; object-fit: contain; }
+  li > svg, .feature-image { margin-bottom: 1.4rem; }
+</style>

@@ -1,0 +1,57 @@
+---
+import Workspace from './Workspace.astro';
+import metrics from '../data/metrics.json';
+import lines from '../data/code-lines.json';
+import { siteConfig } from '../site.config';
+import { mediaPath } from '../lib/paths';
+
+interface Props { id: string; enabled?: boolean }
+const { id, enabled = true } = Astro.props;
+const { mode, heading, description, image, imageAlt, video, codeTitle } = siteConfig.showcase;
+const poster = mediaPath(image);
+const source = mediaPath(video);
+const showVideo = mode === 'video' && source;
+const showImage = (mode === 'screenshot' || mode === 'video') && !showVideo && poster;
+const visible = enabled && (showVideo || showImage || mode === 'dashboard' || mode === 'code');
+---
+{enabled && mode === 'board' && <Workspace {id} title={heading} {description} />}
+{visible && (
+  <section {id} class="showcase" aria-label={heading}>
+    {heading && <h2>{heading}</h2>}
+    {description && <p>{description}</p>}
+    {showImage && <img src={poster} alt={imageAlt} />}
+    {showVideo && <video controls playsinline preload="metadata" poster={poster} src={source} aria-label={heading || imageAlt} />}
+    {mode === 'dashboard' && (
+      <ul role="list">
+        {metrics.map(metric => (
+          <li>
+            <h3>{metric.label}</h3>
+            <strong>{metric.value.toLocaleString(siteConfig.lang)}</strong>
+            {metric.goal > 0 && <progress aria-label={metric.label} value={Math.max(0, Math.min(metric.value, metric.goal))} max={metric.goal} />}
+            <span>{metric.change}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+    {mode === 'code' && (
+      <figure>
+        {codeTitle && <figcaption>{codeTitle}</figcaption>}
+        <pre tabindex="0"><code>{lines.map(line => line.text).join('\n')}</code></pre>
+      </figure>
+    )}
+  </section>
+)}
+<style>
+  .showcase { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; overflow-wrap: anywhere; }
+  h2 { font-size: 1.45rem; }
+  img, video { width: 100%; max-height: 70vh; object-fit: contain; border-radius: .9rem; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap: 1rem; }
+  li, figure { background: var(--inset); border: 1px solid var(--line); border-radius: 1rem; padding: 1.4rem; margin: 0; }
+  li { display: grid; gap: .65rem; }
+  h3 { font-size: 1rem; }
+  strong { font: 600 clamp(2rem,4vw,3rem) var(--display); }
+  progress { width: 100%; }
+  span, figcaption { color: var(--muted); }
+  figcaption { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  pre { overflow: auto; line-height: 1.85; color: var(--bright); font-size: clamp(.85rem,1.4vw,1.1rem); }
+</style>

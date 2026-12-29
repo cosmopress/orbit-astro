@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { Post } from '../lib/posts';
+import { dateLabel, postLabel } from '../lib/posts';
+import { siteConfig } from '../site.config';
+import BaseLayout from './BaseLayout.astro';
+import { sitePath } from '../lib/paths';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, description, tags, heroImage, heroImageAlt, pubDate } = post.data;
+const isBlog = post.collection === 'blog';
+const minutes = Math.max(1, Math.ceil((post.body ?? '').trim().split(/\s+/).length / 220));
+---
+<BaseLayout {title} {description} type="article" image={heroImage?.src} imageAlt={heroImageAlt}>
+  <article class="reading">
+    <header>
+      <a class="kicker" href={sitePath('/'+post.collection+'/')}>← {post.collection} / {postLabel(post)}</a>
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+      <div class="meta">
+        {isBlog && <span>{post.data.author || siteConfig.author}</span>}
+        <time datetime={pubDate.toISOString()}>{dateLabel(post)}</time>
+        {siteConfig.reading.showReadingTime && <span>{minutes} min read</span>}
+      </div>
+    </header>
+    {heroImage && <figure>
+      <Image src={heroImage} alt={heroImageAlt ?? ''} width={880} sizes="(max-width: 60rem) 92vw, 55rem" priority />
+      {isBlog && post.data.heroImageCaption && <figcaption>{post.data.heroImageCaption}</figcaption>}
+    </figure>}
+    <slot />
+    {siteConfig.reading.showTags && tags.length > 0 && <p class="kicker">{tags.join(' / ')}</p>}
+  </article>
+</BaseLayout>

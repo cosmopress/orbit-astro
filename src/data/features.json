@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Your work, at a glance",
+    "description": "Group tasks by status, see who owns each one and move between a board and a compact list without losing your place.",
+    "visual": "board",
+    "featured": true,
+    "image": "/images/board.webp",
+    "imageAlt": "Orbit tasks organized by status",
+    "icon": "layers",
+    "sample": ""
+  },
+  {
+    "title": "Progress you can see",
+    "description": "Watch the project total change as tasks get done. Spot a stalled launch before the next meeting.",
+    "visual": "progress",
+    "featured": true,
+    "image": "/images/board.webp",
+    "imageAlt": "Orbit tasks organized by status",
+    "icon": "chart",
+    "sample": ""
+  },
+  {
+    "title": "One place for decisions",
+    "description": "Keep feedback next to the work. Follow a conversation from the first sketch to final approval.",
+    "visual": "comments",
+    "featured": true,
+    "image": "/images/board.webp",
+    "imageAlt": "Orbit tasks organized by status",
+    "icon": "chat",
+    "sample": "Ready for review?|Looks good to me ✓"
+  },
+  {
+    "title": "Start with a routine",
+    "description": "Save a launch checklist once. Give every new project the same clear handoff from design to delivery.",
+    "visual": "checklist",
+    "featured": true,
+    "image": "/images/board.webp",
+    "imageAlt": "Orbit tasks organized by status",
+    "icon": "check",
+    "sample": "Review copy|Run final checks|Publish update"
+  },
+  {
+    "title": "Focus on your work",
+    "description": "Filter a shared board by teammate to see just the tasks waiting for you.",
+    "visual": "board",
+    "featured": false,
+    "image": "/images/board.webp",
+    "imageAlt": "Orbit tasks organized by status",
+    "icon": "bolt",
+    "sample": ""
+  },
+  {
+    "title": "Share a weekly update",
+    "description": "Turn completed tasks into a short recap for everyone following a project.",
+    "visual": "progress",
+    "featured": false,
+    "image": "/images/board.webp",
+    "imageAlt": "Orbit tasks organized by status",
+    "icon": "code",
+    "sample": ""
+  }
+]

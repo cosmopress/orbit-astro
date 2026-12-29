@@ -1,0 +1,19 @@
+---
+import Brand from './Brand.astro';
+import { companyLinks, productLinks } from '../navigation';
+import { siteConfig } from '../site.config';
+import { sitePath } from '../lib/paths';
+---
+<footer class="wrap site-footer">
+  <div>
+    <Brand />
+    <p>{siteConfig.description}</p>
+    <small>© {new Date().getUTCFullYear()} {siteConfig.author || siteConfig.title}</small>
+  </div>
+  <nav aria-label="Product"><strong>Product</strong>
+    {productLinks.map(link => <a href={sitePath(link.href)}>{link.text}</a>)}
+  </nav>
+  <nav aria-label="Company"><strong>Company</strong>
+    {companyLinks.map(link => <a href={sitePath(link.href)}>{link.text}</a>)}
+  </nav>
+</footer>
